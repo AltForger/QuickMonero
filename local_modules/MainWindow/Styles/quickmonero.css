@@ -1,0 +1,81 @@
+:root {
+  --qm-accent: #ff850a;
+  --qm-accent-hover: #ffa33b;
+}
+
+.action-button.action,
+.navigation-blue-button-enabled,
+.switch input.toggle:checked + label:after,
+#view-order {
+  background-color: var(--qm-accent);
+}
+
+.action-button.action:not(.disabled):hover {
+  background-color: var(--qm-accent-hover);
+}
+
+.hoverable-cell.action:not(.disabled):not(.active):not([disabled]):hover {
+  background-color: var(--qm-accent-hover) !important;
+}
+
+.qm-restore-height {
+  color: #dfdedf;
+  font: 12px/1.5 system-ui, sans-serif;
+}
+.qm-restore-height input {
+  color: #dfdedf;
+  background: #1d1b1d;
+  border: 1px solid #494749;
+  border-radius: 4px;
+}
+.qm-restore-height input:focus {
+  outline: 2px solid var(--qm-accent);
+  outline-offset: 2px;
+}
+.qm-restore-height p { margin-top: 8px; color: #9e9c9e; }
+
+.navigation-blue-button-disabled {
+  background-color: #383638;
+  color: #6b696b;
+}
+
+.oneOfN-walletColorPicker li input:checked ~ .selectionIndicator {
+  border-color: var(--qm-accent);
+}
+
+.oneOfN-walletColorPicker li.disabled input:checked ~ .selectionIndicator {
+  border-color: #d4d4d4;
+}
+
+input.field_value:focus,
+textarea.field_value:focus {
+  outline: 2px solid var(--qm-accent) !important;
+  outline-offset: 2px;
+}
+
+input, textarea { caret-color: var(--qm-accent); }
+::selection { background: #ff850a; color: #171416; }
+
+.nav-bar-background {
+  box-shadow: inset 0 -1px 0 rgba(255, 133, 10, 0.22);
+}
+
+.nav-title-label:not(:empty)::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  margin-right: 8px;
+  vertical-align: middle;
+  border-radius: 6px;
+  background: url('../../../assets/img/quickmonero-qm.png') center / contain no-repeat;
+}
+
+.qm-tab-selected {
+  background: rgba(255, 133, 10, 0.08);
+  box-shadow: inset 3px 0 var(--qm-accent);
+}
+
+.qm-tab-selected > div {
+  filter: brightness(0) saturate(100%) invert(58%) sepia(87%) saturate(2648%) hue-rotate(355deg) brightness(104%) contrast(103%);
+}

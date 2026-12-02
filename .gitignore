@@ -1,0 +1,21 @@
+.DS_Store
+.vscode
+
+node_modules
+npm-debug.log
+dist
+
+electron-builder.env
+certs.p12
+*.provisionprofile
+local_modules/mymonero_libapp_js
+
+# Private recovery-service implementation and local backend
+local_modules/Backup/
+server/
+
+# Local toolchains, generated artifacts, and unpublished vendor binaries
+tools/
+vendor/monero/*.exe
+vendor/monero/*.zip
+.env

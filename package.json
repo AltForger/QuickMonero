@@ -1,0 +1,181 @@
+{
+  "name": "quickmonero",
+  "author": "AltForger",
+  "description": "QuickMonero desktop wallet",
+  "version": "0.2.7",
+  "license": "BSD-3-Clause",
+  "repository": "https://github.com/AltForger/QuickMonero",
+  "main": "./local_modules/electron_main/electron_main.js",
+  "scripts": {
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder",
+    "start": "electron ./local_modules/electron_main/electron_main.js",
+    "dev": "cross-env NODE_ENV=development electron --no-sandbox --no-warnings ./local_modules/electron_main/electron_main.js",
+    "build-linux": "npx electron-builder -ml -p always",
+    "build-win": "electron-builder --win --x64 --publish never",
+    "simulate-prod": "cross-env NODE_ENV=production electron --no-sandbox ./local_modules/electron_main/electron_main.js",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "build": {
+    "files": [
+      "local_modules/**/*",
+      "node_modules/**/*",
+      "package.json",
+      "LICENSE.txt",
+      "!**/test{,s}/**/*",
+      "!**/*.map",
+      "assets/**/*",
+      "!node_modules/**/android/**/*",
+      "!node_modules/**/ios/**/*"
+    ],
+    "appId": "com.altforger.quickmonero",
+    "afterSign": "./bin/notarize.js",
+    "publish": "github",
+    "mac": {
+      "category": "public.app-category.finance",
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    },
+    "win": {
+      "icon": "build/quickmonero-qm.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "installerIcon": "build/quickmonero-qm.ico",
+      "uninstallerIcon": "build/quickmonero-qm.ico",
+      "oneClick": false,
+      "perMachine": false,
+      "runAfterFinish": false,
+      "deleteAppDataOnUninstall": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "QuickMonero-${version}-${arch}-setup.${ext}",
+      "installerLanguages": [
+        "en_US",
+        "ru_RU"
+      ],
+      "warningsAsErrors": false,
+      "useZip": true,
+      "differentialPackage": false
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "snap"
+      ]
+    },
+    "protocols": [
+      {
+        "name": "Monero Funds Request URL",
+        "schemes": [
+          "monero"
+        ]
+      }
+    ],
+    "extraResources": [
+      {
+        "from": "vendor/monero/LICENSE",
+        "to": "licenses/Monero-LICENSE"
+      }
+    ],
+    "portable": {
+      "artifactName": "QuickMonero-${version}-${arch}-portable.${ext}",
+      "useZip": true
+    },
+    "asar": {
+      "smartUnpack": false
+    }
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@babel/runtime": "7.29.15",
+    "@braintree/sanitize-url": "7.1.2",
+    "@electron/remote": "2.1.4",
+    "@mymonero/changenow-exchange-integration": "*",
+    "@mymonero/mymonero-app-bridge": "^2.1.18",
+    "@mymonero/mymonero-bigint": "^1.1.6",
+    "@mymonero/mymonero-bridge-utils": "^1.1.6",
+    "@mymonero/mymonero-exchange": "^1.1.13",
+    "@mymonero/mymonero-exchange-helper": "^2.1.1",
+    "@mymonero/mymonero-locales": "^2.0.2",
+    "@mymonero/mymonero-monero-config": "^1.1.6",
+    "@mymonero/mymonero-money-format": "^1.1.6",
+    "@mymonero/mymonero-net-service-utils": "^2.1.1",
+    "@mymonero/mymonero-nettype": "^1.1.6",
+    "@mymonero/mymonero-page-templates": "^2.1.13",
+    "@mymonero/mymonero-paymentid-utils": "^1.1.6",
+    "@mymonero/mymonero-response-parser-utils": "^1.1.5",
+    "@mymonero/mymonero-sendfunds-utils": "^1.1.6",
+    "@mymonero/mymonero-tx-parsing-utils": "^1.1.6",
+    "@mymonero/mymonero-web-components": "^2.0.2",
+    "@mymonero/mymonero-yat-lookup": "^1.1.3",
+    "async": "3.2.6",
+    "axios": "1.21.1",
+    "bitcoin-address-validation": "^1.0.2",
+    "dotenv": "^8.2.0",
+    "electron-log": "5.4.4",
+    "electron-updater": "6.8.11",
+    "fastclick": "1.0.6",
+    "json-bigint": "1.0.0",
+    "jsqr": "1.4.0",
+    "lit": "^2.2.1",
+    "monero-ts": "0.11.23",
+    "qrcode": "1.5.4",
+    "sweetalert2": "^11.3.0",
+    "velocity-animate": "1.5.2",
+    "xhr": "2.5.0"
+  },
+  "devDependencies": {
+    "@babel/plugin-transform-runtime": "^7.15.0",
+    "@babel/preset-env": "^7.15.6",
+    "@babel/register": "^7.15.3",
+    "@rollup/plugin-babel": "^5.3.0",
+    "@rollup/plugin-node-resolve": "^13.0.5",
+    "@web/rollup-plugin-copy": "^0.3.0",
+    "@web/rollup-plugin-html": "^1.10.1",
+    "@web/rollup-plugin-polyfills-loader": "^1.1.0",
+    "babel-loader": "8.0.6",
+    "cross-env": "^7.0.2",
+    "css-loader": "^6.5.1",
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0",
+    "electron-notarize": "^1.0.0",
+    "path-browserify": "^1.0.1",
+    "process": "0.11.10",
+    "rollup": "^2.58.0",
+    "rollup-plugin-summary": "^1.3.0",
+    "rollup-plugin-terser": "^7.0.2",
+    "standard": "^16.0.4",
+    "stream-browserify": "^3.0.0",
+    "util": "^0.12.3",
+    "worker-loader": "3.0.8"
+  },
+  "productName": "QuickMonero",
+  "overrides": {
+    "axios": "$axios",
+    "sha.js": "2.4.12",
+    "webpack": "5.113.0",
+    "mocha": "11.7.5",
+    "diff": "9.0.0",
+    "glob": "14.0.6",
+    "minimatch": "11.0.9",
+    "serialize-javascript": "7.1.4"
+  },
+  "quickmoneroUpdatesEnabled": false
+}
